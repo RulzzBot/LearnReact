@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container)
+
+        function MyButtonsDec({text, onClick, counter}){
+            const isDisabled = counter === 0
+
+            const styleDec = (counter == 0) ? {backgroundColor: isDisabled ? 'gray' : '', cursor: isDisabled ? 'not-allowed' : 'pointer'} : {}
+
+            return(
+                <button style={styleDec} onClick={onClick}>
+                    {text}
+                </button>
+            )
+        }
+
+        function ButtonReset({text, onClick, counter}){
+            const isDisabled = counter === 0
+
+            const styleReset = (text == "Reset") ? {margin: '20px', display: 'block', backgroundColor : isDisabled ? 'gray' : '', cursor: isDisabled ? 'not-allowed' : 'pointer'} : {}
+
+            return(
+                <button style={styleReset} onClick={onClick} disabled={isDisabled}>
+                    {text}
+                </button>
+            )
+        }
+
+        function HomePage(){
+            const [counter, setCounter] = React.useState(0)
+
+            function increment(){
+                setCounter(counter + 1)
+            }
+
+            function decrement(){
+                if(counter > 0){
+                    setCounter(counter - 1)
+                }
+            }
+
+            function reset(){
+                setCounter(0)
+            }
+
+            return(
+                <>
+                    < MyButtonsDec onClick={decrement} text="-" counter={counter}/>
+                    <span style={{margin: '20px'}}>{counter}</span>
+                    <button onClick={increment}>+</button>
+                    < ButtonReset onClick={reset} text="Reset" counter={counter}/>
+                </>
+            )
+        }
+
+        root.render(
+            < HomePage/>
+        );
+    </script>
+</body>
+</html>

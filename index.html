@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container)
+
+        function Header({ name }){
+            return <h1>Belajar React bareng { name ? name : 'WPU' } 🚀</h1>
+        }
+
+        function HomePage(){
+            const student = ["Nazrul", "Rizky", "Fajar", "Dimas", "Rizal"]
+            const [like, setLikes] = React.useState(0)
+
+            function handleClick(){
+                setLikes(like + 1)
+            }
+            return(
+                <>
+                    <Header />
+                    <Header name="Nazrul"/>
+                    <ul>
+                        {
+                            student.map((student) => (
+                                <li key={student}>{student}</li>
+                            ))
+                        }
+                    </ul>
+                    <button onClick={handleClick}>Like ({ like })</button>
+                </>
+            )
+        }
+
+        root.render(
+            < HomePage/> 
+        );
+
+        // root.render(
+        //     <>
+        //         <h1 className="heading">Belajar React bareng WPU 🚀</h1>
+        //         <img src="img/bego" alt="React Logo" width="80px"/>
+        //         <p onClick={e => {alert('OK!')}}>Click me!</p>
+        //     </>
+        // );
+    </script>
+</body>
+</html>
